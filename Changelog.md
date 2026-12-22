@@ -1,0 +1,74 @@
+# Changelog
+
+## 1.8.0 (2026-12-18)
+
+- **Leftovers in Plex** (`leftovers_in_plex`, default `reset`): a leftover removed from Kometa's folder used to keep showing in Plex, since Kometa had uploaded it and does nothing once the asset is gone. Now Plex's own image (the agent's, else another from the metadata source, else an episode's video frame) is selected for that poster, background, logo, season or title card. Only when Plex shows an upload; uploads are never deleted. A Plex error is retried on later runs; an image with nothing of Plex's own to go back to is posted to Discord.
+- `--reset-plex IMAGE…` does the same by hand, for images removed by older versions or by you (names as in `protected.txt`; `--dry-run` shows the pick). It refuses images whose asset is still in Kometa's folder.
+- `--check` shows the setting. README: how it works and how to fix a removed image that still shows.
+
+## 1.7.1 (2026-12-16)
+
+- `--fix-episodes` leaves images listed in `protected.txt` alone (it would have moved a hand-made card on a protected episode), and skips a show the hand-off already placed through its `episodes.txt` line since AURA's last download, so running it twice can't shift cards again.
+- `--fix-episodes` holds the run lock (no overlap with a scheduled run), its dry-run count matches the moves it lists, and a re-sorted show is checked again for images AURA skipped, which the next run fetches.
+
+## 1.7.0 (2026-12-16)
+
+- AURA's default season background names (`season1-backdrop`, `season-specials-backdrop`) are accepted; `--check` flags AURA name templates the hand-off can't read.
+- **Images AURA skips** (`fetch_skipped`, on): AURA saves a title card only when Plex has an episode with that number, so shows Plex splits differently (anime) lost cards. The hand-off fetches them from MediUX under their TMDb numbers; Auto Download sets are rechecked when Plex adds episodes.
+- Episode matching fills a single unmatched episode between two matched neighbours (an air date off by a week).
+- **Special cases (episode matching):** before copying season and episode images, the hand-off checks where each one
+  belongs in Plex (TMDb episode ID; air date, and title, for anime libraries using the TVDB agent). Shows whose set
+  numbering doesn't match the library (DVD order, TVDB order, specials that are regular episodes) or whose set title
+  names an order wait in staging and are posted once to Discord with both layouts. One line in the new
+  `episodes.txt` says how they go (`number`, `tmdb`, `skip`, `S00E01-S00E03 = S01E12-S01E14`, `Season01 = Season02`,
+  optionally per MediUX set). Needs a TMDb API key (`[tmdb] apikey`, or Kometa's); TMDb episode lists are cached 7
+  days in `<data>/cache`. `episode_matching = off` copies by number as before.
+- `--fix-episodes` (with `--dry-run` to list): re-sorts cards an older version placed by number, for shows with an
+  `episodes.txt` line, and lists special cases without one.
+- **Folder-name staging:** a staging folder named after the item's media folder (AURA's `{{FolderName}}`) is used as
+  is. Editions by ID: `<TMDb ID>-<edition>` (or `<ID>-` for the item without one).
+- **New image types (AURA 1.1.2):** logo, square art and season backdrops for movies and shows, logo and square art
+  for collections, under Kometa's names (`logo`, `square`, `Season01_background`). AURA's thumb is left alone (Kometa
+  has no thumb asset). Staged `backdrop`, `clearlogo`, `square_art` are accepted as aliases.
+- **Leftovers:** only image types taken from a saved set are cleaned; a type selected but not in the set yet (AURA's
+  "Future" line) is kept; title cards only in the seasons the set covers. Before, a poster-only set removed the
+  existing background, and a title-card set the poster.
+- `--check` shows episode matching (TMDb answers) and `episodes.txt`.
+
+## 1.6.0 (2026-12-16)
+- `discord_webhook = aura` (`HANDOFF_DISCORD_WEBHOOK=aura`): posts to AURA's own Discord channel, the webhook of
+  AURA's enabled Discord notification, read from `aura_db` on every run (so a change in AURA is picked up); Kometa's
+  webhook if AURA has none. `--check` shows where the webhook comes from.
+
+## 1.5.0 (2026-12-16): its own repo and Docker image
+- Docker image `ghcr.io/fa11en82/aura-kometa-handoff` (amd64, arm64): runs every `INTERVAL` (default 15 minutes),
+  stops straight away on `docker stop`, healthcheck (unhealthy when no run finished for two intervals).
+- Every setting can be an environment variable (`HANDOFF_<SETTING>`, `HANDOFF_PLEX_URL`/`_TOKEN`, `HANDOFF_LIBRARIES`);
+  they win over `aura-handoff.ini`. Settings are read again on every run.
+- New options: `--loop`, `--once`, `--health`.
+- Moved from kometa-base to this repo; the ZIP is attached to each release.
+- Windows: runs without Docker (file lock, paths, text encoding fixed), `aura-handoff.bat` for Task Scheduler,
+  Windows steps in the README; tested on Windows in CI.
+
+## 1.4.0 (2026-12-16)
+- A staging top folder is a Plex library by its name or by one of its root folder names (AURA's `{{LibraryFolderName}}`);
+  collection matching prefers the collection's own library.
+- Newest wins when AURA saved the same image twice in one go.
+- Images in no library or collection folder are reported once.
+- `hold_hours` (default 24): images that can't be placed are then moved to `replaced/<date>/Unplaced/`.
+- Collection images whose collection doesn't exist yet wait in staging with no time limit.
+- `aura_collections = delete` (optional): Plex collections AURA creates are ignored and deleted; their items'
+  Collection field is unlocked.
+
+## 1.3.0 (2026-12-15)
+- Staging files are deleted as soon as they're handed off (`staging_days = 0`).
+- Optional leftover cleanup from AURA's database (`aura_db`).
+
+## 1.2.0 – 1.2.2 (2026-12-15)
+- Collection images from AURA 1.1.0; names matched against every Plex library; folder names tried as names first.
+
+## 1.1.0 – 1.1.1 (2026-12-15)
+- Ready for collection images.
+
+## 1.0 (2026-12-12)
+- First version, in kometa-base.
