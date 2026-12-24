@@ -28,7 +28,8 @@ Kometa finds collection assets by the collection's name, so the script picks the
    may be dropped);
 2. otherwise a Plex collection with that title, from the library the staging folder belongs to first, then any
    other (also ones not listed in `[libraries]`: collection assets are shared by all libraries), named the way Kometa
-   names files (`\ / : * ? " < > |` removed). The log marks these as a "new collection asset name": check it is the
+   names files (`\ / : * ? " < > |` removed, the spaces around them kept: `Alien / Predator` → `Alien  Predator`,
+   with two spaces, and so in `protected.txt` too). The log marks these as a "new collection asset name": check it is the
    collection's name in Kometa;
 3. otherwise it [waits](#waiting-for-a-collection) until such a collection exists.
 

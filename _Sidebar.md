@@ -16,4 +16,5 @@
 - [Troubleshooting](Troubleshooting)
 - [Changelog](Changelog)
 
-[Repository](https://github.com/fa11en82/aura-kometa-handoff) · [Issues](https://github.com/fa11en82/aura-kometa-handoff/issues)
+[Stable releases](https://github.com/mediux-team/aura-kometa-handoff) · [Issues](https://github.com/mediux-team/aura-kometa-handoff/issues)
+[Development](https://github.com/fa11en82/aura-kometa-handoff)

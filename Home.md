@@ -1,7 +1,7 @@
 `aura-kometa-handoff.py` lets you pick artwork in [AURA](https://github.com/mediux-team/aura) (MediUX posters,
 backgrounds, season posters and title cards) and keep it in **Kometa's asset folders**, so Kometa applies it and
 keeps applying it. It works with any Kometa setup that uses assets. It runs as its own small Docker container
-(`ghcr.io/fa11en82/aura-kometa-handoff`), or as a plain Python script.
+(`ghcr.io/mediux-team/aura-kometa-handoff`), or as a plain Python script.
 
 - [Install](Install#install): [Docker](Install#docker-recommended), [without Docker](Install#without-docker), [Windows](Install#windows)
 - [Quick start](Quick-start#quick-start)

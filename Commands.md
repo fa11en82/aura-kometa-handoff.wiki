@@ -32,9 +32,9 @@ docker logs -f aura-kometa-handoff                                              
 **Docker, without a running container** (same volumes as in the compose file; `--once` so it exits):
 ```
 docker run --rm -u 1000:1000 -v /srv/aura/staging:/aura-staging -v /srv/kometa/config:/kometa \
-  -v /srv/aura-kometa-handoff:/data ghcr.io/fa11en82/aura-kometa-handoff --check
+  -v /srv/aura-kometa-handoff:/data ghcr.io/mediux-team/aura-kometa-handoff --check
 docker run --rm -u 1000:1000 -v /srv/aura/staging:/aura-staging -v /srv/kometa/config:/kometa \
-  -v /srv/aura-kometa-handoff:/data ghcr.io/fa11en82/aura-kometa-handoff --once
+  -v /srv/aura-kometa-handoff:/data ghcr.io/mediux-team/aura-kometa-handoff --once
 ```
 
 **Python on Linux or macOS** (from the folder with the script, or give its full path):
